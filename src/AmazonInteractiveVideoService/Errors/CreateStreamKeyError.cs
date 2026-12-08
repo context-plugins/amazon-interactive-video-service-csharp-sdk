@@ -1,0 +1,109 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AmazonInteractiveVideoService.Core.ErrorResponse;
+using AmazonInteractiveVideoService.Core.Models;
+using AmazonInteractiveVideoService.Models;
+
+namespace AmazonInteractiveVideoService.Errors;
+
+public sealed class CreateStreamKeyError : ApiError
+{
+    private readonly Optional<AccessDeniedException> _accessDeniedExceptionValue;
+
+    private readonly Optional<ResourceNotFoundException> _resourceNotFoundExceptionValue;
+
+    private readonly Optional<ServiceQuotaExceededException> _serviceQuotaExceededExceptionValue;
+
+    private readonly Optional<ValidationExceptionModel> _validationExceptionModelValue;
+
+    private CreateStreamKeyError(Optional<AccessDeniedException> accessDeniedExceptionValue,
+        Optional<ResourceNotFoundException> resourceNotFoundExceptionValue,
+        Optional<ServiceQuotaExceededException> serviceQuotaExceededExceptionValue,
+        Optional<ValidationExceptionModel> validationExceptionModelValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _accessDeniedExceptionValue = accessDeniedExceptionValue;
+        _resourceNotFoundExceptionValue = resourceNotFoundExceptionValue;
+        _serviceQuotaExceededExceptionValue = serviceQuotaExceededExceptionValue;
+        _validationExceptionModelValue = validationExceptionModelValue;
+    }
+
+    private static CreateStreamKeyError AsAccessDeniedException(AccessDeniedException value) =>
+        new(Optional<AccessDeniedException>.Some(value), default, default, default, default);
+
+    private static CreateStreamKeyError AsResourceNotFoundException(ResourceNotFoundException value) =>
+        new(default, Optional<ResourceNotFoundException>.Some(value), default, default, default);
+
+    private static CreateStreamKeyError AsServiceQuotaExceededException(ServiceQuotaExceededException value) =>
+        new(default, default, Optional<ServiceQuotaExceededException>.Some(value), default, default);
+
+    private static CreateStreamKeyError AsValidationExceptionModel(ValidationExceptionModel value) =>
+        new(default, default, default, Optional<ValidationExceptionModel>.Some(value), default);
+
+    private static CreateStreamKeyError AsFallback(RawError value) =>
+        new(default, default, default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value) =>
+        _accessDeniedExceptionValue.TryGetValue(out value);
+
+    public bool TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value) =>
+        _resourceNotFoundExceptionValue.TryGetValue(out value);
+
+    public bool TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value) =>
+        _serviceQuotaExceededExceptionValue.TryGetValue(out value);
+
+    public bool TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value) =>
+        _validationExceptionModelValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<AccessDeniedException, TResult> onAccessDeniedException,
+        Func<ResourceNotFoundException, TResult> onResourceNotFoundException,
+        Func<ServiceQuotaExceededException, TResult> onServiceQuotaExceededException,
+        Func<ValidationExceptionModel, TResult> onValidationExceptionModel,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetAccessDeniedException(out var accessDeniedExceptionValue) => onAccessDeniedException(
+                accessDeniedExceptionValue),
+            _ when TryGetResourceNotFoundException(
+                out var resourceNotFoundExceptionValue) => onResourceNotFoundException(resourceNotFoundExceptionValue),
+            _ when TryGetServiceQuotaExceededException(
+                out var serviceQuotaExceededExceptionValue) => onServiceQuotaExceededException(
+                serviceQuotaExceededExceptionValue),
+            _ when TryGetValidationExceptionModel(out var validationExceptionModelValue) => onValidationExceptionModel(
+                validationExceptionModelValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(CreateStreamKeyError)} holds no value.")
+        };
+
+    public void Match(Action<AccessDeniedException> onAccessDeniedException,
+        Action<ResourceNotFoundException> onResourceNotFoundException,
+        Action<ServiceQuotaExceededException> onServiceQuotaExceededException,
+        Action<ValidationExceptionModel> onValidationExceptionModel,
+        Action<RawError> otherwise)
+    {
+        if (TryGetAccessDeniedException(out var accessDeniedExceptionValue)) onAccessDeniedException(
+            accessDeniedExceptionValue);
+        else if (TryGetResourceNotFoundException(out var resourceNotFoundExceptionValue)) onResourceNotFoundException(
+            resourceNotFoundExceptionValue);
+        else if (TryGetServiceQuotaExceededException(
+            out var serviceQuotaExceededExceptionValue)) onServiceQuotaExceededException(
+            serviceQuotaExceededExceptionValue);
+        else if (TryGetValidationExceptionModel(out var validationExceptionModelValue)) onValidationExceptionModel(
+            validationExceptionModelValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(CreateStreamKeyError)} holds no value.");
+    }
+
+    private static Task<CreateStreamKeyError> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            400 => response.Json<ValidationExceptionModel>().As(AsValidationExceptionModel),
+            402 => response.Json<ServiceQuotaExceededException>().As(AsServiceQuotaExceededException),
+            403 => response.Json<AccessDeniedException>().As(AsAccessDeniedException),
+            404 => response.Json<ResourceNotFoundException>().As(AsResourceNotFoundException),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<CreateStreamKeyError> Response { get; } = new(Create);
+}
