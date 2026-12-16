@@ -52,4 +52,30 @@ public sealed class Liststreamsessions
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Stream Sessions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListStreamSessionsResponse"/> of <see cref="ListStreamSessionsError"/> instance.</returns>
+    /// <remarks>
+    /// Gets a summary of current and previous streams for a specified channel in your account, in the AWS region where the API request is processed.
+    /// </remarks>
+    public Task<ApiResult<ListStreamSessionsResponse, ListStreamSessionsError>> ListStreamSessionsAsResult(ListStreamSessionsOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ListStreamSessions"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListStreamSessionsResponse>(),
+            ListStreamSessionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

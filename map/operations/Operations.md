@@ -11,6 +11,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateAdConfiguration(CreateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateAdConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateAdConfigurationResponse, CreateAdConfigurationError>> CreateAdConfigurationAsResult(CreateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAdConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateChatToken(CreateChatTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateChatTokenResponse`
+- **Result**: `Task<ApiResult<CreateChatTokenResponse, CreateChatTokenError>> CreateChatTokenAsResult(CreateChatTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateChatTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateEncoderConfiguration(CreateEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateEncoderConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateEncoderConfigurationResponse, CreateEncoderConfigurationError>> CreateEncoderConfigurationAsResult(CreateEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEncoderConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateFailoverSlateConfiguration(CreateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateFailoverSlateConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateFailoverSlateConfigurationResponse, CreateFailoverSlateConfigurationError>> CreateFailoverSlateConfigurationAsResult(CreateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFailoverSlateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateIngestConfiguration(CreateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateIngestConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateIngestConfigurationResponse, CreateIngestConfigurationError>> CreateIngestConfigurationAsResult(CreateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIngestConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +120,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLoggingConfiguration(CreateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateLoggingConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateLoggingConfigurationResponse, CreateLoggingConfigurationError>> CreateLoggingConfigurationAsResult(CreateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLoggingConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatServiceQuotaExceededException([NotNullWhen(true)] out IvschatServiceQuotaExceededException? value)` [402] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatConflictException([NotNullWhen(true)] out IvschatConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -136,6 +142,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateParticipantToken(CreateParticipantTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateParticipantTokenResponse`
+- **Result**: `Task<ApiResult<CreateParticipantTokenResponse, CreateParticipantTokenError>> CreateParticipantTokenAsResult(CreateParticipantTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateParticipantTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -155,6 +162,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreatePlaybackRestrictionPolicy(CreatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePlaybackRestrictionPolicyResponse`
+- **Result**: `Task<ApiResult<CreatePlaybackRestrictionPolicyResponse, CreatePlaybackRestrictionPolicyError>> CreatePlaybackRestrictionPolicyAsResult(CreatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePlaybackRestrictionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -175,6 +183,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRoom(CreateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateRoomResponse`
+- **Result**: `Task<ApiResult<CreateRoomResponse, CreateRoomError>> CreateRoomAsResult(CreateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRoomError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatServiceQuotaExceededException([NotNullWhen(true)] out IvschatServiceQuotaExceededException? value)` [402] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatConflictException([NotNullWhen(true)] out IvschatConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -196,6 +205,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateStage(CreateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateStageResponse`
+- **Result**: `Task<ApiResult<CreateStageResponse, CreateStageError>> CreateStageAsResult(CreateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateStageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -215,6 +225,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateStorageConfiguration(CreateStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateStorageConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateStorageConfigurationResponse, CreateStorageConfigurationError>> CreateStorageConfigurationAsResult(CreateStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateStorageConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -236,6 +247,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteAdConfiguration(DeleteAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteAdConfigurationError>> DeleteAdConfigurationAsResult(DeleteAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAdConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -256,6 +268,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteEncoderConfiguration(DeleteEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteEncoderConfigurationError>> DeleteEncoderConfigurationAsResult(DeleteEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteEncoderConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -276,6 +289,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteFailoverSlateConfiguration(DeleteFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteFailoverSlateConfigurationError>> DeleteFailoverSlateConfigurationAsResult(DeleteFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFailoverSlateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -296,6 +310,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteIngestConfiguration(DeleteIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteIngestConfigurationError>> DeleteIngestConfigurationAsResult(DeleteIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIngestConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -315,6 +330,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLoggingConfiguration(DeleteLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteLoggingConfigurationError>> DeleteLoggingConfigurationAsResult(DeleteLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLoggingConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatConflictException([NotNullWhen(true)] out IvschatConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -334,6 +350,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteMessage(DeleteMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteMessageResponse`
+- **Result**: `Task<ApiResult<DeleteMessageResponse, DeleteMessageError>> DeleteMessageAsResult(DeleteMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatThrottlingException([NotNullWhen(true)] out IvschatThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -353,6 +370,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeletePlaybackRestrictionPolicy(DeletePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeletePlaybackRestrictionPolicyError>> DeletePlaybackRestrictionPolicyAsResult(DeletePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePlaybackRestrictionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -372,6 +390,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeletePublicKey(DeletePublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePublicKeyError>> DeletePublicKeyAsResult(DeletePublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -391,6 +410,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteRoom(DeleteRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteRoomError>> DeleteRoomAsResult(DeleteRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRoomError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -409,6 +429,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteStage(DeleteStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteStageError>> DeleteStageAsResult(DeleteStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteStageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -428,6 +449,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteStorageConfiguration(DeleteStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteStorageConfigurationError>> DeleteStorageConfigurationAsResult(DeleteStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteStorageConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -449,6 +471,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisconnectParticipant(DisconnectParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisconnectParticipantError>> DisconnectParticipantAsResult(DisconnectParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisconnectParticipantError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -467,6 +490,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisconnectUser(DisconnectUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisconnectUserError>> DisconnectUserAsResult(DisconnectUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisconnectUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatThrottlingException([NotNullWhen(true)] out IvschatThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -485,6 +509,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetAdConfiguration(GetAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetAdConfigurationResponse`
+- **Result**: `Task<ApiResult<GetAdConfigurationResponse, GetAdConfigurationError>> GetAdConfigurationAsResult(GetAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAdConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -505,6 +530,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetComposition(GetCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCompositionResponse`
+- **Result**: `Task<ApiResult<GetCompositionResponse, GetCompositionError>> GetCompositionAsResult(GetCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCompositionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -527,6 +553,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetEncoderConfiguration(GetEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetEncoderConfigurationResponse`
+- **Result**: `Task<ApiResult<GetEncoderConfigurationResponse, GetEncoderConfigurationError>> GetEncoderConfigurationAsResult(GetEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEncoderConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -548,6 +575,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetFailoverSlateConfiguration(GetFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetFailoverSlateConfigurationResponse`
+- **Result**: `Task<ApiResult<GetFailoverSlateConfigurationResponse, GetFailoverSlateConfigurationError>> GetFailoverSlateConfigurationAsResult(GetFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFailoverSlateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -568,6 +596,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetIngestConfiguration(GetIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetIngestConfigurationResponse`
+- **Result**: `Task<ApiResult<GetIngestConfigurationResponse, GetIngestConfigurationError>> GetIngestConfigurationAsResult(GetIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIngestConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -587,6 +616,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLoggingConfiguration(GetLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetLoggingConfigurationResponse`
+- **Result**: `Task<ApiResult<GetLoggingConfigurationResponse, GetLoggingConfigurationError>> GetLoggingConfigurationAsResult(GetLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLoggingConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -606,6 +636,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetParticipant(GetParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetParticipantResponse`
+- **Result**: `Task<ApiResult<GetParticipantResponse, GetParticipantError>> GetParticipantAsResult(GetParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetParticipantError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -624,6 +655,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetPlaybackRestrictionPolicy(GetPlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetPlaybackRestrictionPolicyResponse`
+- **Result**: `Task<ApiResult<GetPlaybackRestrictionPolicyResponse, GetPlaybackRestrictionPolicyError>> GetPlaybackRestrictionPolicyAsResult(GetPlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPlaybackRestrictionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -643,6 +675,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetPublicKey(GetPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetPublicKeyResponse`
+- **Result**: `Task<ApiResult<GetPublicKeyResponse, GetPublicKeyError>> GetPublicKeyAsResult(GetPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -662,6 +695,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetRoom(GetRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetRoomResponse`
+- **Result**: `Task<ApiResult<GetRoomResponse, GetRoomError>> GetRoomAsResult(GetRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRoomError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -681,6 +715,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetStage(GetStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetStageResponse`
+- **Result**: `Task<ApiResult<GetStageResponse, GetStageError>> GetStageAsResult(GetStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -700,6 +735,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetStageSession(GetStageSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetStageSessionResponse`
+- **Result**: `Task<ApiResult<GetStageSessionResponse, GetStageSessionError>> GetStageSessionAsResult(GetStageSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStageSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -719,6 +755,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetStorageConfiguration(GetStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetStorageConfigurationResponse`
+- **Result**: `Task<ApiResult<GetStorageConfigurationResponse, GetStorageConfigurationError>> GetStorageConfigurationAsResult(GetStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStorageConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -741,6 +778,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ImportPublicKey(ImportPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ImportPublicKeyResponse`
+- **Result**: `Task<ApiResult<ImportPublicKeyResponse, ImportPublicKeyError>> ImportPublicKeyAsResult(ImportPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportPublicKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -760,6 +798,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `InsertAdBreak(InsertAdBreakOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `InsertAdBreakResponse`
+- **Result**: `Task<ApiResult<InsertAdBreakResponse, InsertAdBreakError>> InsertAdBreakAsResult(InsertAdBreakOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InsertAdBreakError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetChannelNotBroadcasting([NotNullWhen(true)] out ChannelNotBroadcasting? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -781,6 +820,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListAdConfigurations(ListAdConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListAdConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListAdConfigurationsResponse, ListAdConfigurationsError>> ListAdConfigurationsAsResult(ListAdConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAdConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -800,6 +840,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCompositions(ListCompositionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCompositionsResponse`
+- **Result**: `Task<ApiResult<ListCompositionsResponse, ListCompositionsError>> ListCompositionsAsResult(ListCompositionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCompositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -821,6 +862,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListEncoderConfigurations(ListEncoderConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListEncoderConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListEncoderConfigurationsResponse, ListEncoderConfigurationsError>> ListEncoderConfigurationsAsResult(ListEncoderConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEncoderConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -841,6 +883,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListFailoverSlateConfigurations(ListFailoverSlateConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListFailoverSlateConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListFailoverSlateConfigurationsResponse, ListFailoverSlateConfigurationsError>> ListFailoverSlateConfigurationsAsResult(ListFailoverSlateConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFailoverSlateConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -860,6 +903,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListIngestConfigurations(ListIngestConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListIngestConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListIngestConfigurationsResponse, ListIngestConfigurationsError>> ListIngestConfigurationsAsResult(ListIngestConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIngestConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -878,6 +922,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLoggingConfigurations(ListLoggingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLoggingConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListLoggingConfigurationsResponse, ListLoggingConfigurationsError>> ListLoggingConfigurationsAsResult(ListLoggingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLoggingConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -896,6 +941,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListParticipantEvents(ListParticipantEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListParticipantEventsResponse`
+- **Result**: `Task<ApiResult<ListParticipantEventsResponse, ListParticipantEventsError>> ListParticipantEventsAsResult(ListParticipantEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListParticipantEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -914,6 +960,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListParticipantReplicas(ListParticipantReplicasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListParticipantReplicasResponse`
+- **Result**: `Task<ApiResult<ListParticipantReplicasResponse, ListParticipantReplicasError>> ListParticipantReplicasAsResult(ListParticipantReplicasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListParticipantReplicasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -932,6 +979,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListParticipants(ListParticipantsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListParticipantsResponse`
+- **Result**: `Task<ApiResult<ListParticipantsResponse, ListParticipantsError>> ListParticipantsAsResult(ListParticipantsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListParticipantsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -949,6 +997,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPlaybackRestrictionPolicies(ListPlaybackRestrictionPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPlaybackRestrictionPoliciesResponse`
+- **Result**: `Task<ApiResult<ListPlaybackRestrictionPoliciesResponse, ListPlaybackRestrictionPoliciesError>> ListPlaybackRestrictionPoliciesAsResult(ListPlaybackRestrictionPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPlaybackRestrictionPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -968,6 +1017,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPublicKeys(ListPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPublicKeysResponse`
+- **Result**: `Task<ApiResult<ListPublicKeysResponse, ListPublicKeysError>> ListPublicKeysAsResult(ListPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPublicKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -986,6 +1036,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListRooms(ListRoomsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListRoomsResponse`
+- **Result**: `Task<ApiResult<ListRoomsResponse, ListRoomsError>> ListRoomsAsResult(ListRoomsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRoomsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1005,6 +1056,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListStageSessions(ListStageSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListStageSessionsResponse`
+- **Result**: `Task<ApiResult<ListStageSessionsResponse, ListStageSessionsError>> ListStageSessionsAsResult(ListStageSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStageSessionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1023,6 +1075,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListStages(ListStagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListStagesResponse`
+- **Result**: `Task<ApiResult<ListStagesResponse, ListStagesError>> ListStagesAsResult(ListStagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1042,6 +1095,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListStorageConfigurations(ListStorageConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListStorageConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListStorageConfigurationsResponse, ListStorageConfigurationsError>> ListStorageConfigurationsAsResult(ListStorageConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStorageConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1063,6 +1117,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `RevokeConnectionToken(RevokeConnectionTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RevokeConnectionTokenError>> RevokeConnectionTokenAsResult(RevokeConnectionTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeConnectionTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1081,6 +1136,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `SendEvent(SendEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SendEventResponse`
+- **Result**: `Task<ApiResult<SendEventResponse, SendEventError>> SendEventAsResult(SendEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatThrottlingException([NotNullWhen(true)] out IvschatThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1101,6 +1157,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartComposition(StartCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartCompositionResponse`
+- **Result**: `Task<ApiResult<StartCompositionResponse, StartCompositionError>> StartCompositionAsResult(StartCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartCompositionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1123,6 +1180,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartParticipantReplication(StartParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartParticipantReplicationResponse`
+- **Result**: `Task<ApiResult<StartParticipantReplicationResponse, StartParticipantReplicationError>> StartParticipantReplicationAsResult(StartParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartParticipantReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1145,6 +1203,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopComposition(StopCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopCompositionError>> StopCompositionAsResult(StopCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopCompositionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1166,6 +1225,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopParticipantReplication(StopParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StopParticipantReplicationResponse`
+- **Result**: `Task<ApiResult<StopParticipantReplicationResponse, StopParticipantReplicationError>> StopParticipantReplicationAsResult(StopParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopParticipantReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1185,6 +1245,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateAdConfiguration(UpdateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateAdConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateAdConfigurationResponse, UpdateAdConfigurationError>> UpdateAdConfigurationAsResult(UpdateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAdConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1207,6 +1268,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateFailoverSlateConfiguration(UpdateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateFailoverSlateConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateFailoverSlateConfigurationResponse, UpdateFailoverSlateConfigurationError>> UpdateFailoverSlateConfigurationAsResult(UpdateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFailoverSlateConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1230,6 +1292,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateIngestConfiguration(UpdateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateIngestConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateIngestConfigurationResponse, UpdateIngestConfigurationError>> UpdateIngestConfigurationAsResult(UpdateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIngestConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1250,6 +1313,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLoggingConfiguration(UpdateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateLoggingConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateLoggingConfigurationResponse, UpdateLoggingConfigurationError>> UpdateLoggingConfigurationAsResult(UpdateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLoggingConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetIvschatConflictException([NotNullWhen(true)] out IvschatConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1269,6 +1333,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdatePlaybackRestrictionPolicy(UpdatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdatePlaybackRestrictionPolicyResponse`
+- **Result**: `Task<ApiResult<UpdatePlaybackRestrictionPolicyResponse, UpdatePlaybackRestrictionPolicyError>> UpdatePlaybackRestrictionPolicyAsResult(UpdatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePlaybackRestrictionPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1289,6 +1354,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateRoom(UpdateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateRoomResponse`
+- **Result**: `Task<ApiResult<UpdateRoomResponse, UpdateRoomError>> UpdateRoomAsResult(UpdateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoomError>` — **Case A (typed)**
 - **Error accessors**: `TryGetIvschatValidationException([NotNullWhen(true)] out IvschatValidationException? value)` [400] · `TryGetIvschatAccessDeniedException([NotNullWhen(true)] out IvschatAccessDeniedException? value)` [403] · `TryGetIvschatResourceNotFoundException([NotNullWhen(true)] out IvschatResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1308,6 +1374,7 @@ Accessor: `client.Operations` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateStage(UpdateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateStageResponse`
+- **Result**: `Task<ApiResult<UpdateStageResponse, UpdateStageError>> UpdateStageAsResult(UpdateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateStageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

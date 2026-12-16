@@ -11,6 +11,7 @@ Accessor: `client.Stopstream` · Source: `src/AmazonInteractiveVideoService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopStream(StopStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopStreamError>> StopStreamAsResult(StopStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetChannelNotBroadcasting([NotNullWhen(true)] out ChannelNotBroadcasting? value)` [404] · `TryGetStreamUnavailable([NotNullWhen(true)] out StreamUnavailable? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

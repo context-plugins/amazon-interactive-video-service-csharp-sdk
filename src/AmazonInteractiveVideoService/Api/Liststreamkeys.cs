@@ -52,4 +52,30 @@ public sealed class Liststreamkeys
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Stream Keys
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListStreamKeysResponse"/> of <see cref="ListStreamKeysError"/> instance.</returns>
+    /// <remarks>
+    /// Gets summary information about stream keys for the specified channel.
+    /// </remarks>
+    public Task<ApiResult<ListStreamKeysResponse, ListStreamKeysError>> ListStreamKeysAsResult(ListStreamKeysOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ListStreamKeys"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListStreamKeysResponse>(),
+            ListStreamKeysError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

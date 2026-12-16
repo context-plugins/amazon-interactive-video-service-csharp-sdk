@@ -11,6 +11,7 @@ Accessor: `client.Createrecordingconfiguration` · Source: `src/AmazonInteractiv
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRecordingConfiguration(CreateRecordingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateRecordingConfigurationResponse`
+- **Result**: `Task<ApiResult<CreateRecordingConfigurationResponse, CreateRecordingConfigurationError>> CreateRecordingConfigurationAsResult(CreateRecordingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRecordingConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

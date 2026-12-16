@@ -11,6 +11,7 @@ Accessor: `client.Importplaybackkeypair` · Source: `src/AmazonInteractiveVideoS
 - **Auth**: `options.Sigv4`
 - **Signature**: `ImportPlaybackKeyPair(ImportPlaybackKeyPairOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ImportPlaybackKeyPairResponse`
+- **Result**: `Task<ApiResult<ImportPlaybackKeyPairResponse, ImportPlaybackKeyPairError>> ImportPlaybackKeyPairAsResult(ImportPlaybackKeyPairOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportPlaybackKeyPairError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

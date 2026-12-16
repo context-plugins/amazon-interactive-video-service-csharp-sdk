@@ -11,6 +11,7 @@ Accessor: `client.Getstream` · Source: `src/AmazonInteractiveVideoService/Api/G
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetStream(GetStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetStreamResponse`
+- **Result**: `Task<ApiResult<GetStreamResponse, GetStreamError>> GetStreamAsResult(GetStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetChannelNotBroadcasting([NotNullWhen(true)] out ChannelNotBroadcasting? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

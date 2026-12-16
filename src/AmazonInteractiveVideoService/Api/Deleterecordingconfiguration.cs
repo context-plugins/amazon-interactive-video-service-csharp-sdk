@@ -51,4 +51,30 @@ public sealed class Deleterecordingconfiguration
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Delete Recording Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteRecordingConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the recording configuration for the specified ARN. If you try to delete a recording configuration that is associated with a channel, you will get an error (409 ConflictException). To avoid this, for all channels that reference the recording configuration, first use UpdateChannel to set the recordingConfigurationArn field to an empty string, then use DeleteRecordingConfiguration.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteRecordingConfigurationError>> DeleteRecordingConfigurationAsResult(DeleteRecordingConfigurationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/DeleteRecordingConfiguration"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            DeleteRecordingConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

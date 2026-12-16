@@ -52,4 +52,30 @@ public sealed class Getstreamkey
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get Stream Key
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetStreamKeyResponse"/> of <see cref="GetStreamKeyError"/> instance.</returns>
+    /// <remarks>
+    /// Gets stream-key information for a specified ARN.
+    /// </remarks>
+    public Task<ApiResult<GetStreamKeyResponse, GetStreamKeyError>> GetStreamKeyAsResult(GetStreamKeyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/GetStreamKey"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GetStreamKeyResponse>(),
+            GetStreamKeyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

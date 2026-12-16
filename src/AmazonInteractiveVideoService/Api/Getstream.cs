@@ -52,4 +52,30 @@ public sealed class Getstream
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get Stream
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetStreamResponse"/> of <see cref="GetStreamError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information about the active (live) stream on a specified channel.
+    /// </remarks>
+    public Task<ApiResult<GetStreamResponse, GetStreamError>> GetStreamAsResult(GetStreamOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/GetStream"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GetStreamResponse>(),
+            GetStreamError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

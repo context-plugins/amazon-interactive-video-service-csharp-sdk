@@ -11,6 +11,7 @@ Accessor: `client.Createstreamkey` · Source: `src/AmazonInteractiveVideoService
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateStreamKey(CreateStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateStreamKeyResponse`
+- **Result**: `Task<ApiResult<CreateStreamKeyResponse, CreateStreamKeyError>> CreateStreamKeyAsResult(CreateStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateStreamKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

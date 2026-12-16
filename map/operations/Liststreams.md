@@ -11,6 +11,7 @@ Accessor: `client.Liststreams` · Source: `src/AmazonInteractiveVideoService/Api
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListStreams(ListStreamsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListStreamsResponse`
+- **Result**: `Task<ApiResult<ListStreamsResponse, ListStreamsError>> ListStreamsAsResult(ListStreamsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStreamsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

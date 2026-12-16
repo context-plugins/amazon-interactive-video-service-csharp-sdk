@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<BatchGetChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Batchgetchannel.BatchGetChannelAsResult(new BatchGetChannelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<BatchGetChannelError> ex)
 **OnSuccess**: <code>[BatchGetChannelResponse](src/AmazonInteractiveVideoService/Models/BatchGetChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[BatchGetChannelError](src/AmazonInteractiveVideoService/Errors/BatchGetChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetChannelResponse, BatchGetChannelError&gt;&gt; BatchGetChannelAsResult(BatchGetChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +145,30 @@ catch (ApiException<BatchGetStreamKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Batchgetstreamkey.BatchGetStreamKeyAsResult(new BatchGetStreamKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetStreamKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +187,8 @@ catch (ApiException<BatchGetStreamKeyError> ex)
 **OnSuccess**: <code>[BatchGetStreamKeyResponse](src/AmazonInteractiveVideoService/Models/BatchGetStreamKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[BatchGetStreamKeyError](src/AmazonInteractiveVideoService/Errors/BatchGetStreamKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetStreamKeyResponse, BatchGetStreamKeyError&gt;&gt; BatchGetStreamKeyAsResult(BatchGetStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -190,6 +242,31 @@ catch (ApiException<BatchStartViewerSessionRevocationApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Batchstartviewersessionrevocation.BatchStartViewerSessionRevocationAsResult(
+    new BatchStartViewerSessionRevocationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchStartViewerSessionRevocationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -208,6 +285,8 @@ catch (ApiException<BatchStartViewerSessionRevocationApiError> ex)
 **OnSuccess**: <code>[BatchStartViewerSessionRevocationResponse](src/AmazonInteractiveVideoService/Models/BatchStartViewerSessionRevocationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[BatchStartViewerSessionRevocationApiError](src/AmazonInteractiveVideoService/Errors/BatchStartViewerSessionRevocationApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchStartViewerSessionRevocationResponse, BatchStartViewerSessionRevocationApiError&gt;&gt; BatchStartViewerSessionRevocationAsResult(BatchStartViewerSessionRevocationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -260,6 +339,30 @@ catch (ApiException<CreateChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Createchannel.CreateChannelAsResult(new CreateChannelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -278,6 +381,8 @@ catch (ApiException<CreateChannelError> ex)
 **OnSuccess**: <code>[CreateChannelResponse](src/AmazonInteractiveVideoService/Models/CreateChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateChannelError](src/AmazonInteractiveVideoService/Errors/CreateChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateChannelResponse, CreateChannelError&gt;&gt; CreateChannelAsResult(CreateChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -331,6 +436,31 @@ catch (ApiException<CreateRecordingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Createrecordingconfiguration.CreateRecordingConfigurationAsResult(
+    new CreateRecordingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecordingConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -349,6 +479,8 @@ catch (ApiException<CreateRecordingConfigurationError> ex)
 **OnSuccess**: <code>[CreateRecordingConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateRecordingConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateRecordingConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateRecordingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecordingConfigurationResponse, CreateRecordingConfigurationError&gt;&gt; CreateRecordingConfigurationAsResult(CreateRecordingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -401,6 +533,30 @@ catch (ApiException<CreateStreamKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Createstreamkey.CreateStreamKeyAsResult(new CreateStreamKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateStreamKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -419,6 +575,8 @@ catch (ApiException<CreateStreamKeyError> ex)
 **OnSuccess**: <code>[CreateStreamKeyResponse](src/AmazonInteractiveVideoService/Models/CreateStreamKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateStreamKeyError](src/AmazonInteractiveVideoService/Errors/CreateStreamKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateStreamKeyResponse, CreateStreamKeyError&gt;&gt; CreateStreamKeyAsResult(CreateStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -471,6 +629,30 @@ catch (ApiException<DeleteChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deletechannel.DeleteChannelAsResult(new DeleteChannelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -489,6 +671,8 @@ catch (ApiException<DeleteChannelError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteChannelError](src/AmazonInteractiveVideoService/Errors/DeleteChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteChannelError&gt;&gt; DeleteChannelAsResult(DeleteChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -542,6 +726,31 @@ catch (ApiException<DeletePlaybackKeyPairError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deleteplaybackkeypair.DeletePlaybackKeyPairAsResult(
+    new DeletePlaybackKeyPairOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -560,6 +769,8 @@ catch (ApiException<DeletePlaybackKeyPairError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeletePlaybackKeyPairError](src/AmazonInteractiveVideoService/Errors/DeletePlaybackKeyPairError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePlaybackKeyPairError&gt;&gt; DeletePlaybackKeyPairAsResult(DeletePlaybackKeyPairOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -613,6 +824,31 @@ catch (ApiException<DeleteRecordingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deleterecordingconfiguration.DeleteRecordingConfigurationAsResult(
+    new DeleteRecordingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -631,6 +867,8 @@ catch (ApiException<DeleteRecordingConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteRecordingConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteRecordingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRecordingConfigurationError&gt;&gt; DeleteRecordingConfigurationAsResult(DeleteRecordingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -683,6 +921,30 @@ catch (ApiException<DeleteStreamKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Deletestreamkey.DeleteStreamKeyAsResult(new DeleteStreamKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -701,6 +963,8 @@ catch (ApiException<DeleteStreamKeyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteStreamKeyError](src/AmazonInteractiveVideoService/Errors/DeleteStreamKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteStreamKeyError&gt;&gt; DeleteStreamKeyAsResult(DeleteStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -753,6 +1017,30 @@ catch (ApiException<GetChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getchannel.GetChannelAsResult(new GetChannelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -771,6 +1059,8 @@ catch (ApiException<GetChannelError> ex)
 **OnSuccess**: <code>[GetChannelResponse](src/AmazonInteractiveVideoService/Models/GetChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetChannelError](src/AmazonInteractiveVideoService/Errors/GetChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetChannelResponse, GetChannelError&gt;&gt; GetChannelAsResult(GetChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -823,6 +1113,30 @@ catch (ApiException<GetPlaybackKeyPairError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getplaybackkeypair.GetPlaybackKeyPairAsResult(new GetPlaybackKeyPairOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPlaybackKeyPairResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -841,6 +1155,8 @@ catch (ApiException<GetPlaybackKeyPairError> ex)
 **OnSuccess**: <code>[GetPlaybackKeyPairResponse](src/AmazonInteractiveVideoService/Models/GetPlaybackKeyPairResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetPlaybackKeyPairError](src/AmazonInteractiveVideoService/Errors/GetPlaybackKeyPairError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPlaybackKeyPairResponse, GetPlaybackKeyPairError&gt;&gt; GetPlaybackKeyPairAsResult(GetPlaybackKeyPairOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -894,6 +1210,31 @@ catch (ApiException<GetRecordingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getrecordingconfiguration.GetRecordingConfigurationAsResult(
+    new GetRecordingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRecordingConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -912,6 +1253,8 @@ catch (ApiException<GetRecordingConfigurationError> ex)
 **OnSuccess**: <code>[GetRecordingConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetRecordingConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetRecordingConfigurationError](src/AmazonInteractiveVideoService/Errors/GetRecordingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRecordingConfigurationResponse, GetRecordingConfigurationError&gt;&gt; GetRecordingConfigurationAsResult(GetRecordingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -964,6 +1307,30 @@ catch (ApiException<GetStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getstream.GetStreamAsResult(new GetStreamOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -982,6 +1349,8 @@ catch (ApiException<GetStreamError> ex)
 **OnSuccess**: <code>[GetStreamResponse](src/AmazonInteractiveVideoService/Models/GetStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStreamError](src/AmazonInteractiveVideoService/Errors/GetStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStreamResponse, GetStreamError&gt;&gt; GetStreamAsResult(GetStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1034,6 +1403,30 @@ catch (ApiException<GetStreamKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getstreamkey.GetStreamKeyAsResult(new GetStreamKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStreamKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1052,6 +1445,8 @@ catch (ApiException<GetStreamKeyError> ex)
 **OnSuccess**: <code>[GetStreamKeyResponse](src/AmazonInteractiveVideoService/Models/GetStreamKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStreamKeyError](src/AmazonInteractiveVideoService/Errors/GetStreamKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStreamKeyResponse, GetStreamKeyError&gt;&gt; GetStreamKeyAsResult(GetStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1104,6 +1499,30 @@ catch (ApiException<GetStreamSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Getstreamsession.GetStreamSessionAsResult(new GetStreamSessionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStreamSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1122,6 +1541,8 @@ catch (ApiException<GetStreamSessionError> ex)
 **OnSuccess**: <code>[GetStreamSessionResponse](src/AmazonInteractiveVideoService/Models/GetStreamSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStreamSessionError](src/AmazonInteractiveVideoService/Errors/GetStreamSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStreamSessionResponse, GetStreamSessionError&gt;&gt; GetStreamSessionAsResult(GetStreamSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1175,6 +1596,31 @@ catch (ApiException<ImportPlaybackKeyPairError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Importplaybackkeypair.ImportPlaybackKeyPairAsResult(
+    new ImportPlaybackKeyPairOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ImportPlaybackKeyPairResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1193,6 +1639,8 @@ catch (ApiException<ImportPlaybackKeyPairError> ex)
 **OnSuccess**: <code>[ImportPlaybackKeyPairResponse](src/AmazonInteractiveVideoService/Models/ImportPlaybackKeyPairResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ImportPlaybackKeyPairError](src/AmazonInteractiveVideoService/Errors/ImportPlaybackKeyPairError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ImportPlaybackKeyPairResponse, ImportPlaybackKeyPairError&gt;&gt; ImportPlaybackKeyPairAsResult(ImportPlaybackKeyPairOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1245,6 +1693,30 @@ catch (ApiException<ListChannelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Listchannels.ListChannelsAsResult(new ListChannelsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListChannelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1263,6 +1735,8 @@ catch (ApiException<ListChannelsError> ex)
 **OnSuccess**: <code>[ListChannelsResponse](src/AmazonInteractiveVideoService/Models/ListChannelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListChannelsError](src/AmazonInteractiveVideoService/Errors/ListChannelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListChannelsResponse, ListChannelsError&gt;&gt; ListChannelsAsResult(ListChannelsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1315,6 +1789,30 @@ catch (ApiException<ListPlaybackKeyPairsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Listplaybackkeypairs.ListPlaybackKeyPairsAsResult(new ListPlaybackKeyPairsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPlaybackKeyPairsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1333,6 +1831,8 @@ catch (ApiException<ListPlaybackKeyPairsError> ex)
 **OnSuccess**: <code>[ListPlaybackKeyPairsResponse](src/AmazonInteractiveVideoService/Models/ListPlaybackKeyPairsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListPlaybackKeyPairsError](src/AmazonInteractiveVideoService/Errors/ListPlaybackKeyPairsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPlaybackKeyPairsResponse, ListPlaybackKeyPairsError&gt;&gt; ListPlaybackKeyPairsAsResult(ListPlaybackKeyPairsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1386,6 +1886,31 @@ catch (ApiException<ListRecordingConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Listrecordingconfigurations.ListRecordingConfigurationsAsResult(
+    new ListRecordingConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecordingConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1404,6 +1929,8 @@ catch (ApiException<ListRecordingConfigurationsError> ex)
 **OnSuccess**: <code>[ListRecordingConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListRecordingConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListRecordingConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListRecordingConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecordingConfigurationsResponse, ListRecordingConfigurationsError&gt;&gt; ListRecordingConfigurationsAsResult(ListRecordingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1456,6 +1983,30 @@ catch (ApiException<ListStreamKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Liststreamkeys.ListStreamKeysAsResult(new ListStreamKeysOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStreamKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1474,6 +2025,8 @@ catch (ApiException<ListStreamKeysError> ex)
 **OnSuccess**: <code>[ListStreamKeysResponse](src/AmazonInteractiveVideoService/Models/ListStreamKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStreamKeysError](src/AmazonInteractiveVideoService/Errors/ListStreamKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStreamKeysResponse, ListStreamKeysError&gt;&gt; ListStreamKeysAsResult(ListStreamKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1526,6 +2079,30 @@ catch (ApiException<ListStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Liststreams.ListStreamsAsResult(new ListStreamsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1544,6 +2121,8 @@ catch (ApiException<ListStreamsError> ex)
 **OnSuccess**: <code>[ListStreamsResponse](src/AmazonInteractiveVideoService/Models/ListStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStreamsError](src/AmazonInteractiveVideoService/Errors/ListStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStreamsResponse, ListStreamsError&gt;&gt; ListStreamsAsResult(ListStreamsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1596,6 +2175,30 @@ catch (ApiException<ListStreamSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Liststreamsessions.ListStreamSessionsAsResult(new ListStreamSessionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStreamSessionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1614,6 +2217,8 @@ catch (ApiException<ListStreamSessionsError> ex)
 **OnSuccess**: <code>[ListStreamSessionsResponse](src/AmazonInteractiveVideoService/Models/ListStreamSessionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStreamSessionsError](src/AmazonInteractiveVideoService/Errors/ListStreamSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStreamSessionsResponse, ListStreamSessionsError&gt;&gt; ListStreamSessionsAsResult(ListStreamSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1666,6 +2271,30 @@ catch (ApiException<CreateAdConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateAdConfigurationAsResult(new CreateAdConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAdConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1684,6 +2313,8 @@ catch (ApiException<CreateAdConfigurationError> ex)
 **OnSuccess**: <code>[CreateAdConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateAdConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateAdConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateAdConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAdConfigurationResponse, CreateAdConfigurationError&gt;&gt; CreateAdConfigurationAsResult(CreateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1732,6 +2363,30 @@ catch (ApiException<CreateChatTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateChatTokenAsResult(new CreateChatTokenOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateChatTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1750,6 +2405,8 @@ catch (ApiException<CreateChatTokenError> ex)
 **OnSuccess**: <code>[CreateChatTokenResponse](src/AmazonInteractiveVideoService/Models/CreateChatTokenResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateChatTokenError](src/AmazonInteractiveVideoService/Errors/CreateChatTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateChatTokenResponse, CreateChatTokenError&gt;&gt; CreateChatTokenAsResult(CreateChatTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1798,6 +2455,31 @@ catch (ApiException<CreateEncoderConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateEncoderConfigurationAsResult(
+    new CreateEncoderConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEncoderConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1816,6 +2498,8 @@ catch (ApiException<CreateEncoderConfigurationError> ex)
 **OnSuccess**: <code>[CreateEncoderConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateEncoderConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateEncoderConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateEncoderConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEncoderConfigurationResponse, CreateEncoderConfigurationError&gt;&gt; CreateEncoderConfigurationAsResult(CreateEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1865,6 +2549,31 @@ catch (ApiException<CreateFailoverSlateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateFailoverSlateConfigurationAsResult(
+    new CreateFailoverSlateConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFailoverSlateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1883,6 +2592,8 @@ catch (ApiException<CreateFailoverSlateConfigurationError> ex)
 **OnSuccess**: <code>[CreateFailoverSlateConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateFailoverSlateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateFailoverSlateConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateFailoverSlateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFailoverSlateConfigurationResponse, CreateFailoverSlateConfigurationError&gt;&gt; CreateFailoverSlateConfigurationAsResult(CreateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1931,6 +2642,30 @@ catch (ApiException<CreateIngestConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateIngestConfigurationAsResult(new CreateIngestConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIngestConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1949,6 +2684,8 @@ catch (ApiException<CreateIngestConfigurationError> ex)
 **OnSuccess**: <code>[CreateIngestConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateIngestConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateIngestConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateIngestConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIngestConfigurationResponse, CreateIngestConfigurationError&gt;&gt; CreateIngestConfigurationAsResult(CreateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1997,6 +2734,31 @@ catch (ApiException<CreateLoggingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateLoggingConfigurationAsResult(
+    new CreateLoggingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLoggingConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2015,6 +2777,8 @@ catch (ApiException<CreateLoggingConfigurationError> ex)
 **OnSuccess**: <code>[CreateLoggingConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateLoggingConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateLoggingConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateLoggingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLoggingConfigurationResponse, CreateLoggingConfigurationError&gt;&gt; CreateLoggingConfigurationAsResult(CreateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2063,6 +2827,30 @@ catch (ApiException<CreateParticipantTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateParticipantTokenAsResult(new CreateParticipantTokenOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateParticipantTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2081,6 +2869,8 @@ catch (ApiException<CreateParticipantTokenError> ex)
 **OnSuccess**: <code>[CreateParticipantTokenResponse](src/AmazonInteractiveVideoService/Models/CreateParticipantTokenResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateParticipantTokenError](src/AmazonInteractiveVideoService/Errors/CreateParticipantTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateParticipantTokenResponse, CreateParticipantTokenError&gt;&gt; CreateParticipantTokenAsResult(CreateParticipantTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2130,6 +2920,31 @@ catch (ApiException<CreatePlaybackRestrictionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreatePlaybackRestrictionPolicyAsResult(
+    new CreatePlaybackRestrictionPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePlaybackRestrictionPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2148,6 +2963,8 @@ catch (ApiException<CreatePlaybackRestrictionPolicyError> ex)
 **OnSuccess**: <code>[CreatePlaybackRestrictionPolicyResponse](src/AmazonInteractiveVideoService/Models/CreatePlaybackRestrictionPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreatePlaybackRestrictionPolicyError](src/AmazonInteractiveVideoService/Errors/CreatePlaybackRestrictionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePlaybackRestrictionPolicyResponse, CreatePlaybackRestrictionPolicyError&gt;&gt; CreatePlaybackRestrictionPolicyAsResult(CreatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2196,6 +3013,30 @@ catch (ApiException<CreateRoomError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateRoomAsResult(new CreateRoomOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRoomResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2214,6 +3055,8 @@ catch (ApiException<CreateRoomError> ex)
 **OnSuccess**: <code>[CreateRoomResponse](src/AmazonInteractiveVideoService/Models/CreateRoomResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateRoomError](src/AmazonInteractiveVideoService/Errors/CreateRoomError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRoomResponse, CreateRoomError&gt;&gt; CreateRoomAsResult(CreateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2262,6 +3105,30 @@ catch (ApiException<CreateStageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateStageAsResult(new CreateStageOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateStageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2280,6 +3147,8 @@ catch (ApiException<CreateStageError> ex)
 **OnSuccess**: <code>[CreateStageResponse](src/AmazonInteractiveVideoService/Models/CreateStageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateStageError](src/AmazonInteractiveVideoService/Errors/CreateStageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateStageResponse, CreateStageError&gt;&gt; CreateStageAsResult(CreateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2328,6 +3197,31 @@ catch (ApiException<CreateStorageConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateStorageConfigurationAsResult(
+    new CreateStorageConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateStorageConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2346,6 +3240,8 @@ catch (ApiException<CreateStorageConfigurationError> ex)
 **OnSuccess**: <code>[CreateStorageConfigurationResponse](src/AmazonInteractiveVideoService/Models/CreateStorageConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[CreateStorageConfigurationError](src/AmazonInteractiveVideoService/Errors/CreateStorageConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateStorageConfigurationResponse, CreateStorageConfigurationError&gt;&gt; CreateStorageConfigurationAsResult(CreateStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2394,6 +3290,30 @@ catch (ApiException<DeleteAdConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteAdConfigurationAsResult(new DeleteAdConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2412,6 +3332,8 @@ catch (ApiException<DeleteAdConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteAdConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteAdConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteAdConfigurationError&gt;&gt; DeleteAdConfigurationAsResult(DeleteAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2460,6 +3382,31 @@ catch (ApiException<DeleteEncoderConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteEncoderConfigurationAsResult(
+    new DeleteEncoderConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2478,6 +3425,8 @@ catch (ApiException<DeleteEncoderConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteEncoderConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteEncoderConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteEncoderConfigurationError&gt;&gt; DeleteEncoderConfigurationAsResult(DeleteEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2527,6 +3476,31 @@ catch (ApiException<DeleteFailoverSlateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteFailoverSlateConfigurationAsResult(
+    new DeleteFailoverSlateConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2545,6 +3519,8 @@ catch (ApiException<DeleteFailoverSlateConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteFailoverSlateConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteFailoverSlateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteFailoverSlateConfigurationError&gt;&gt; DeleteFailoverSlateConfigurationAsResult(DeleteFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2593,6 +3569,30 @@ catch (ApiException<DeleteIngestConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteIngestConfigurationAsResult(new DeleteIngestConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2611,6 +3611,8 @@ catch (ApiException<DeleteIngestConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteIngestConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteIngestConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteIngestConfigurationError&gt;&gt; DeleteIngestConfigurationAsResult(DeleteIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2659,6 +3661,31 @@ catch (ApiException<DeleteLoggingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteLoggingConfigurationAsResult(
+    new DeleteLoggingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2677,6 +3704,8 @@ catch (ApiException<DeleteLoggingConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteLoggingConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteLoggingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteLoggingConfigurationError&gt;&gt; DeleteLoggingConfigurationAsResult(DeleteLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2725,6 +3754,30 @@ catch (ApiException<DeleteMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteMessageAsResult(new DeleteMessageOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2743,6 +3796,8 @@ catch (ApiException<DeleteMessageError> ex)
 **OnSuccess**: <code>[DeleteMessageResponse](src/AmazonInteractiveVideoService/Models/DeleteMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteMessageError](src/AmazonInteractiveVideoService/Errors/DeleteMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMessageResponse, DeleteMessageError&gt;&gt; DeleteMessageAsResult(DeleteMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2792,6 +3847,31 @@ catch (ApiException<DeletePlaybackRestrictionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeletePlaybackRestrictionPolicyAsResult(
+    new DeletePlaybackRestrictionPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2810,6 +3890,8 @@ catch (ApiException<DeletePlaybackRestrictionPolicyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeletePlaybackRestrictionPolicyError](src/AmazonInteractiveVideoService/Errors/DeletePlaybackRestrictionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeletePlaybackRestrictionPolicyError&gt;&gt; DeletePlaybackRestrictionPolicyAsResult(DeletePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2858,6 +3940,30 @@ catch (ApiException<DeletePublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeletePublicKeyAsResult(new DeletePublicKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2876,6 +3982,8 @@ catch (ApiException<DeletePublicKeyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeletePublicKeyError](src/AmazonInteractiveVideoService/Errors/DeletePublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePublicKeyError&gt;&gt; DeletePublicKeyAsResult(DeletePublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2924,6 +4032,30 @@ catch (ApiException<DeleteRoomError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteRoomAsResult(new DeleteRoomOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2942,6 +4074,8 @@ catch (ApiException<DeleteRoomError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteRoomError](src/AmazonInteractiveVideoService/Errors/DeleteRoomError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRoomError&gt;&gt; DeleteRoomAsResult(DeleteRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2990,6 +4124,30 @@ catch (ApiException<DeleteStageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteStageAsResult(new DeleteStageOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3008,6 +4166,8 @@ catch (ApiException<DeleteStageError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteStageError](src/AmazonInteractiveVideoService/Errors/DeleteStageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteStageError&gt;&gt; DeleteStageAsResult(DeleteStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3056,6 +4216,31 @@ catch (ApiException<DeleteStorageConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteStorageConfigurationAsResult(
+    new DeleteStorageConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3074,6 +4259,8 @@ catch (ApiException<DeleteStorageConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DeleteStorageConfigurationError](src/AmazonInteractiveVideoService/Errors/DeleteStorageConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteStorageConfigurationError&gt;&gt; DeleteStorageConfigurationAsResult(DeleteStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3122,6 +4309,30 @@ catch (ApiException<DisconnectParticipantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisconnectParticipantAsResult(new DisconnectParticipantOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3140,6 +4351,8 @@ catch (ApiException<DisconnectParticipantError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DisconnectParticipantError](src/AmazonInteractiveVideoService/Errors/DisconnectParticipantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisconnectParticipantError&gt;&gt; DisconnectParticipantAsResult(DisconnectParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3188,6 +4401,30 @@ catch (ApiException<DisconnectUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisconnectUserAsResult(new DisconnectUserOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3206,6 +4443,8 @@ catch (ApiException<DisconnectUserError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[DisconnectUserError](src/AmazonInteractiveVideoService/Errors/DisconnectUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisconnectUserError&gt;&gt; DisconnectUserAsResult(DisconnectUserOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3254,6 +4493,30 @@ catch (ApiException<GetAdConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAdConfigurationAsResult(new GetAdConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAdConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3272,6 +4535,8 @@ catch (ApiException<GetAdConfigurationError> ex)
 **OnSuccess**: <code>[GetAdConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetAdConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetAdConfigurationError](src/AmazonInteractiveVideoService/Errors/GetAdConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAdConfigurationResponse, GetAdConfigurationError&gt;&gt; GetAdConfigurationAsResult(GetAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3320,6 +4585,30 @@ catch (ApiException<GetCompositionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCompositionAsResult(new GetCompositionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCompositionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3338,6 +4627,8 @@ catch (ApiException<GetCompositionError> ex)
 **OnSuccess**: <code>[GetCompositionResponse](src/AmazonInteractiveVideoService/Models/GetCompositionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetCompositionError](src/AmazonInteractiveVideoService/Errors/GetCompositionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCompositionResponse, GetCompositionError&gt;&gt; GetCompositionAsResult(GetCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3386,6 +4677,30 @@ catch (ApiException<GetEncoderConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEncoderConfigurationAsResult(new GetEncoderConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEncoderConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3404,6 +4719,8 @@ catch (ApiException<GetEncoderConfigurationError> ex)
 **OnSuccess**: <code>[GetEncoderConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetEncoderConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetEncoderConfigurationError](src/AmazonInteractiveVideoService/Errors/GetEncoderConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEncoderConfigurationResponse, GetEncoderConfigurationError&gt;&gt; GetEncoderConfigurationAsResult(GetEncoderConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3453,6 +4770,31 @@ catch (ApiException<GetFailoverSlateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetFailoverSlateConfigurationAsResult(
+    new GetFailoverSlateConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFailoverSlateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3471,6 +4813,8 @@ catch (ApiException<GetFailoverSlateConfigurationError> ex)
 **OnSuccess**: <code>[GetFailoverSlateConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetFailoverSlateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetFailoverSlateConfigurationError](src/AmazonInteractiveVideoService/Errors/GetFailoverSlateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFailoverSlateConfigurationResponse, GetFailoverSlateConfigurationError&gt;&gt; GetFailoverSlateConfigurationAsResult(GetFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3519,6 +4863,30 @@ catch (ApiException<GetIngestConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetIngestConfigurationAsResult(new GetIngestConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIngestConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3537,6 +4905,8 @@ catch (ApiException<GetIngestConfigurationError> ex)
 **OnSuccess**: <code>[GetIngestConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetIngestConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetIngestConfigurationError](src/AmazonInteractiveVideoService/Errors/GetIngestConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIngestConfigurationResponse, GetIngestConfigurationError&gt;&gt; GetIngestConfigurationAsResult(GetIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3585,6 +4955,30 @@ catch (ApiException<GetLoggingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetLoggingConfigurationAsResult(new GetLoggingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLoggingConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3603,6 +4997,8 @@ catch (ApiException<GetLoggingConfigurationError> ex)
 **OnSuccess**: <code>[GetLoggingConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetLoggingConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetLoggingConfigurationError](src/AmazonInteractiveVideoService/Errors/GetLoggingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLoggingConfigurationResponse, GetLoggingConfigurationError&gt;&gt; GetLoggingConfigurationAsResult(GetLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3651,6 +5047,30 @@ catch (ApiException<GetParticipantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetParticipantAsResult(new GetParticipantOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetParticipantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3669,6 +5089,8 @@ catch (ApiException<GetParticipantError> ex)
 **OnSuccess**: <code>[GetParticipantResponse](src/AmazonInteractiveVideoService/Models/GetParticipantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetParticipantError](src/AmazonInteractiveVideoService/Errors/GetParticipantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetParticipantResponse, GetParticipantError&gt;&gt; GetParticipantAsResult(GetParticipantOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3718,6 +5140,31 @@ catch (ApiException<GetPlaybackRestrictionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPlaybackRestrictionPolicyAsResult(
+    new GetPlaybackRestrictionPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPlaybackRestrictionPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3736,6 +5183,8 @@ catch (ApiException<GetPlaybackRestrictionPolicyError> ex)
 **OnSuccess**: <code>[GetPlaybackRestrictionPolicyResponse](src/AmazonInteractiveVideoService/Models/GetPlaybackRestrictionPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetPlaybackRestrictionPolicyError](src/AmazonInteractiveVideoService/Errors/GetPlaybackRestrictionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPlaybackRestrictionPolicyResponse, GetPlaybackRestrictionPolicyError&gt;&gt; GetPlaybackRestrictionPolicyAsResult(GetPlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3784,6 +5233,30 @@ catch (ApiException<GetPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPublicKeyAsResult(new GetPublicKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPublicKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3802,6 +5275,8 @@ catch (ApiException<GetPublicKeyError> ex)
 **OnSuccess**: <code>[GetPublicKeyResponse](src/AmazonInteractiveVideoService/Models/GetPublicKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetPublicKeyError](src/AmazonInteractiveVideoService/Errors/GetPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPublicKeyResponse, GetPublicKeyError&gt;&gt; GetPublicKeyAsResult(GetPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3850,6 +5325,30 @@ catch (ApiException<GetRoomError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRoomAsResult(new GetRoomOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRoomResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3868,6 +5367,8 @@ catch (ApiException<GetRoomError> ex)
 **OnSuccess**: <code>[GetRoomResponse](src/AmazonInteractiveVideoService/Models/GetRoomResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetRoomError](src/AmazonInteractiveVideoService/Errors/GetRoomError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRoomResponse, GetRoomError&gt;&gt; GetRoomAsResult(GetRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3916,6 +5417,30 @@ catch (ApiException<GetStageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetStageAsResult(new GetStageOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3934,6 +5459,8 @@ catch (ApiException<GetStageError> ex)
 **OnSuccess**: <code>[GetStageResponse](src/AmazonInteractiveVideoService/Models/GetStageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStageError](src/AmazonInteractiveVideoService/Errors/GetStageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStageResponse, GetStageError&gt;&gt; GetStageAsResult(GetStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3982,6 +5509,30 @@ catch (ApiException<GetStageSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetStageSessionAsResult(new GetStageSessionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStageSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4000,6 +5551,8 @@ catch (ApiException<GetStageSessionError> ex)
 **OnSuccess**: <code>[GetStageSessionResponse](src/AmazonInteractiveVideoService/Models/GetStageSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStageSessionError](src/AmazonInteractiveVideoService/Errors/GetStageSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStageSessionResponse, GetStageSessionError&gt;&gt; GetStageSessionAsResult(GetStageSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4048,6 +5601,30 @@ catch (ApiException<GetStorageConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetStorageConfigurationAsResult(new GetStorageConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStorageConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4066,6 +5643,8 @@ catch (ApiException<GetStorageConfigurationError> ex)
 **OnSuccess**: <code>[GetStorageConfigurationResponse](src/AmazonInteractiveVideoService/Models/GetStorageConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[GetStorageConfigurationError](src/AmazonInteractiveVideoService/Errors/GetStorageConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStorageConfigurationResponse, GetStorageConfigurationError&gt;&gt; GetStorageConfigurationAsResult(GetStorageConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4114,6 +5693,30 @@ catch (ApiException<ImportPublicKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ImportPublicKeyAsResult(new ImportPublicKeyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ImportPublicKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4132,6 +5735,8 @@ catch (ApiException<ImportPublicKeyError> ex)
 **OnSuccess**: <code>[ImportPublicKeyResponse](src/AmazonInteractiveVideoService/Models/ImportPublicKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ImportPublicKeyError](src/AmazonInteractiveVideoService/Errors/ImportPublicKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ImportPublicKeyResponse, ImportPublicKeyError&gt;&gt; ImportPublicKeyAsResult(ImportPublicKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4180,6 +5785,30 @@ catch (ApiException<InsertAdBreakError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.InsertAdBreakAsResult(new InsertAdBreakOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InsertAdBreakResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4198,6 +5827,8 @@ catch (ApiException<InsertAdBreakError> ex)
 **OnSuccess**: <code>[InsertAdBreakResponse](src/AmazonInteractiveVideoService/Models/InsertAdBreakResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[InsertAdBreakError](src/AmazonInteractiveVideoService/Errors/InsertAdBreakError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InsertAdBreakResponse, InsertAdBreakError&gt;&gt; InsertAdBreakAsResult(InsertAdBreakOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4246,6 +5877,30 @@ catch (ApiException<ListAdConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAdConfigurationsAsResult(new ListAdConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAdConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4264,6 +5919,8 @@ catch (ApiException<ListAdConfigurationsError> ex)
 **OnSuccess**: <code>[ListAdConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListAdConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListAdConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListAdConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAdConfigurationsResponse, ListAdConfigurationsError&gt;&gt; ListAdConfigurationsAsResult(ListAdConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4312,6 +5969,30 @@ catch (ApiException<ListCompositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCompositionsAsResult(new ListCompositionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCompositionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4330,6 +6011,8 @@ catch (ApiException<ListCompositionsError> ex)
 **OnSuccess**: <code>[ListCompositionsResponse](src/AmazonInteractiveVideoService/Models/ListCompositionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListCompositionsError](src/AmazonInteractiveVideoService/Errors/ListCompositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCompositionsResponse, ListCompositionsError&gt;&gt; ListCompositionsAsResult(ListCompositionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4378,6 +6061,30 @@ catch (ApiException<ListEncoderConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEncoderConfigurationsAsResult(new ListEncoderConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEncoderConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4396,6 +6103,8 @@ catch (ApiException<ListEncoderConfigurationsError> ex)
 **OnSuccess**: <code>[ListEncoderConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListEncoderConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListEncoderConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListEncoderConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEncoderConfigurationsResponse, ListEncoderConfigurationsError&gt;&gt; ListEncoderConfigurationsAsResult(ListEncoderConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4445,6 +6154,31 @@ catch (ApiException<ListFailoverSlateConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFailoverSlateConfigurationsAsResult(
+    new ListFailoverSlateConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFailoverSlateConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4463,6 +6197,8 @@ catch (ApiException<ListFailoverSlateConfigurationsError> ex)
 **OnSuccess**: <code>[ListFailoverSlateConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListFailoverSlateConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListFailoverSlateConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListFailoverSlateConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFailoverSlateConfigurationsResponse, ListFailoverSlateConfigurationsError&gt;&gt; ListFailoverSlateConfigurationsAsResult(ListFailoverSlateConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4511,6 +6247,30 @@ catch (ApiException<ListIngestConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListIngestConfigurationsAsResult(new ListIngestConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIngestConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4529,6 +6289,8 @@ catch (ApiException<ListIngestConfigurationsError> ex)
 **OnSuccess**: <code>[ListIngestConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListIngestConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListIngestConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListIngestConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIngestConfigurationsResponse, ListIngestConfigurationsError&gt;&gt; ListIngestConfigurationsAsResult(ListIngestConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4577,6 +6339,30 @@ catch (ApiException<ListLoggingConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLoggingConfigurationsAsResult(new ListLoggingConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLoggingConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4595,6 +6381,8 @@ catch (ApiException<ListLoggingConfigurationsError> ex)
 **OnSuccess**: <code>[ListLoggingConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListLoggingConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListLoggingConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListLoggingConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLoggingConfigurationsResponse, ListLoggingConfigurationsError&gt;&gt; ListLoggingConfigurationsAsResult(ListLoggingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4643,6 +6431,30 @@ catch (ApiException<ListParticipantEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListParticipantEventsAsResult(new ListParticipantEventsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListParticipantEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4661,6 +6473,8 @@ catch (ApiException<ListParticipantEventsError> ex)
 **OnSuccess**: <code>[ListParticipantEventsResponse](src/AmazonInteractiveVideoService/Models/ListParticipantEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListParticipantEventsError](src/AmazonInteractiveVideoService/Errors/ListParticipantEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListParticipantEventsResponse, ListParticipantEventsError&gt;&gt; ListParticipantEventsAsResult(ListParticipantEventsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4709,6 +6523,30 @@ catch (ApiException<ListParticipantReplicasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListParticipantReplicasAsResult(new ListParticipantReplicasOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListParticipantReplicasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4727,6 +6565,8 @@ catch (ApiException<ListParticipantReplicasError> ex)
 **OnSuccess**: <code>[ListParticipantReplicasResponse](src/AmazonInteractiveVideoService/Models/ListParticipantReplicasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListParticipantReplicasError](src/AmazonInteractiveVideoService/Errors/ListParticipantReplicasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListParticipantReplicasResponse, ListParticipantReplicasError&gt;&gt; ListParticipantReplicasAsResult(ListParticipantReplicasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4775,6 +6615,30 @@ catch (ApiException<ListParticipantsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListParticipantsAsResult(new ListParticipantsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListParticipantsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4793,6 +6657,8 @@ catch (ApiException<ListParticipantsError> ex)
 **OnSuccess**: <code>[ListParticipantsResponse](src/AmazonInteractiveVideoService/Models/ListParticipantsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListParticipantsError](src/AmazonInteractiveVideoService/Errors/ListParticipantsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListParticipantsResponse, ListParticipantsError&gt;&gt; ListParticipantsAsResult(ListParticipantsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4842,6 +6708,31 @@ catch (ApiException<ListPlaybackRestrictionPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPlaybackRestrictionPoliciesAsResult(
+    new ListPlaybackRestrictionPoliciesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPlaybackRestrictionPoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4860,6 +6751,8 @@ catch (ApiException<ListPlaybackRestrictionPoliciesError> ex)
 **OnSuccess**: <code>[ListPlaybackRestrictionPoliciesResponse](src/AmazonInteractiveVideoService/Models/ListPlaybackRestrictionPoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListPlaybackRestrictionPoliciesError](src/AmazonInteractiveVideoService/Errors/ListPlaybackRestrictionPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPlaybackRestrictionPoliciesResponse, ListPlaybackRestrictionPoliciesError&gt;&gt; ListPlaybackRestrictionPoliciesAsResult(ListPlaybackRestrictionPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4908,6 +6801,30 @@ catch (ApiException<ListPublicKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPublicKeysAsResult(new ListPublicKeysOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPublicKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4926,6 +6843,8 @@ catch (ApiException<ListPublicKeysError> ex)
 **OnSuccess**: <code>[ListPublicKeysResponse](src/AmazonInteractiveVideoService/Models/ListPublicKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListPublicKeysError](src/AmazonInteractiveVideoService/Errors/ListPublicKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPublicKeysResponse, ListPublicKeysError&gt;&gt; ListPublicKeysAsResult(ListPublicKeysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4974,6 +6893,30 @@ catch (ApiException<ListRoomsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRoomsAsResult(new ListRoomsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRoomsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4992,6 +6935,8 @@ catch (ApiException<ListRoomsError> ex)
 **OnSuccess**: <code>[ListRoomsResponse](src/AmazonInteractiveVideoService/Models/ListRoomsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListRoomsError](src/AmazonInteractiveVideoService/Errors/ListRoomsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRoomsResponse, ListRoomsError&gt;&gt; ListRoomsAsResult(ListRoomsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5040,6 +6985,30 @@ catch (ApiException<ListStageSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListStageSessionsAsResult(new ListStageSessionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStageSessionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5058,6 +7027,8 @@ catch (ApiException<ListStageSessionsError> ex)
 **OnSuccess**: <code>[ListStageSessionsResponse](src/AmazonInteractiveVideoService/Models/ListStageSessionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStageSessionsError](src/AmazonInteractiveVideoService/Errors/ListStageSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStageSessionsResponse, ListStageSessionsError&gt;&gt; ListStageSessionsAsResult(ListStageSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5106,6 +7077,30 @@ catch (ApiException<ListStagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListStagesAsResult(new ListStagesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5124,6 +7119,8 @@ catch (ApiException<ListStagesError> ex)
 **OnSuccess**: <code>[ListStagesResponse](src/AmazonInteractiveVideoService/Models/ListStagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStagesError](src/AmazonInteractiveVideoService/Errors/ListStagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStagesResponse, ListStagesError&gt;&gt; ListStagesAsResult(ListStagesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5172,6 +7169,30 @@ catch (ApiException<ListStorageConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListStorageConfigurationsAsResult(new ListStorageConfigurationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListStorageConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5190,6 +7211,8 @@ catch (ApiException<ListStorageConfigurationsError> ex)
 **OnSuccess**: <code>[ListStorageConfigurationsResponse](src/AmazonInteractiveVideoService/Models/ListStorageConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListStorageConfigurationsError](src/AmazonInteractiveVideoService/Errors/ListStorageConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListStorageConfigurationsResponse, ListStorageConfigurationsError&gt;&gt; ListStorageConfigurationsAsResult(ListStorageConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5238,6 +7261,30 @@ catch (ApiException<RevokeConnectionTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RevokeConnectionTokenAsResult(new RevokeConnectionTokenOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5256,6 +7303,8 @@ catch (ApiException<RevokeConnectionTokenError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[RevokeConnectionTokenError](src/AmazonInteractiveVideoService/Errors/RevokeConnectionTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RevokeConnectionTokenError&gt;&gt; RevokeConnectionTokenAsResult(RevokeConnectionTokenOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5304,6 +7353,30 @@ catch (ApiException<SendEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendEventAsResult(new SendEventOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendEventResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5322,6 +7395,8 @@ catch (ApiException<SendEventError> ex)
 **OnSuccess**: <code>[SendEventResponse](src/AmazonInteractiveVideoService/Models/SendEventResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[SendEventError](src/AmazonInteractiveVideoService/Errors/SendEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendEventResponse, SendEventError&gt;&gt; SendEventAsResult(SendEventOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5370,6 +7445,30 @@ catch (ApiException<StartCompositionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartCompositionAsResult(new StartCompositionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartCompositionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5388,6 +7487,8 @@ catch (ApiException<StartCompositionError> ex)
 **OnSuccess**: <code>[StartCompositionResponse](src/AmazonInteractiveVideoService/Models/StartCompositionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StartCompositionError](src/AmazonInteractiveVideoService/Errors/StartCompositionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartCompositionResponse, StartCompositionError&gt;&gt; StartCompositionAsResult(StartCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5437,6 +7538,31 @@ catch (ApiException<StartParticipantReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartParticipantReplicationAsResult(
+    new StartParticipantReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartParticipantReplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5455,6 +7581,8 @@ catch (ApiException<StartParticipantReplicationError> ex)
 **OnSuccess**: <code>[StartParticipantReplicationResponse](src/AmazonInteractiveVideoService/Models/StartParticipantReplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StartParticipantReplicationError](src/AmazonInteractiveVideoService/Errors/StartParticipantReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartParticipantReplicationResponse, StartParticipantReplicationError&gt;&gt; StartParticipantReplicationAsResult(StartParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5503,6 +7631,30 @@ catch (ApiException<StopCompositionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopCompositionAsResult(new StopCompositionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5521,6 +7673,8 @@ catch (ApiException<StopCompositionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StopCompositionError](src/AmazonInteractiveVideoService/Errors/StopCompositionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopCompositionError&gt;&gt; StopCompositionAsResult(StopCompositionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5569,6 +7723,31 @@ catch (ApiException<StopParticipantReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopParticipantReplicationAsResult(
+    new StopParticipantReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopParticipantReplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5587,6 +7766,8 @@ catch (ApiException<StopParticipantReplicationError> ex)
 **OnSuccess**: <code>[StopParticipantReplicationResponse](src/AmazonInteractiveVideoService/Models/StopParticipantReplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StopParticipantReplicationError](src/AmazonInteractiveVideoService/Errors/StopParticipantReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopParticipantReplicationResponse, StopParticipantReplicationError&gt;&gt; StopParticipantReplicationAsResult(StopParticipantReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5635,6 +7816,30 @@ catch (ApiException<UpdateAdConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAdConfigurationAsResult(new UpdateAdConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAdConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5653,6 +7858,8 @@ catch (ApiException<UpdateAdConfigurationError> ex)
 **OnSuccess**: <code>[UpdateAdConfigurationResponse](src/AmazonInteractiveVideoService/Models/UpdateAdConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateAdConfigurationError](src/AmazonInteractiveVideoService/Errors/UpdateAdConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAdConfigurationResponse, UpdateAdConfigurationError&gt;&gt; UpdateAdConfigurationAsResult(UpdateAdConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5702,6 +7909,31 @@ catch (ApiException<UpdateFailoverSlateConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateFailoverSlateConfigurationAsResult(
+    new UpdateFailoverSlateConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFailoverSlateConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5720,6 +7952,8 @@ catch (ApiException<UpdateFailoverSlateConfigurationError> ex)
 **OnSuccess**: <code>[UpdateFailoverSlateConfigurationResponse](src/AmazonInteractiveVideoService/Models/UpdateFailoverSlateConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateFailoverSlateConfigurationError](src/AmazonInteractiveVideoService/Errors/UpdateFailoverSlateConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFailoverSlateConfigurationResponse, UpdateFailoverSlateConfigurationError&gt;&gt; UpdateFailoverSlateConfigurationAsResult(UpdateFailoverSlateConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5768,6 +8002,30 @@ catch (ApiException<UpdateIngestConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateIngestConfigurationAsResult(new UpdateIngestConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateIngestConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5786,6 +8044,8 @@ catch (ApiException<UpdateIngestConfigurationError> ex)
 **OnSuccess**: <code>[UpdateIngestConfigurationResponse](src/AmazonInteractiveVideoService/Models/UpdateIngestConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateIngestConfigurationError](src/AmazonInteractiveVideoService/Errors/UpdateIngestConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateIngestConfigurationResponse, UpdateIngestConfigurationError&gt;&gt; UpdateIngestConfigurationAsResult(UpdateIngestConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5834,6 +8094,31 @@ catch (ApiException<UpdateLoggingConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateLoggingConfigurationAsResult(
+    new UpdateLoggingConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateLoggingConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5852,6 +8137,8 @@ catch (ApiException<UpdateLoggingConfigurationError> ex)
 **OnSuccess**: <code>[UpdateLoggingConfigurationResponse](src/AmazonInteractiveVideoService/Models/UpdateLoggingConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateLoggingConfigurationError](src/AmazonInteractiveVideoService/Errors/UpdateLoggingConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateLoggingConfigurationResponse, UpdateLoggingConfigurationError&gt;&gt; UpdateLoggingConfigurationAsResult(UpdateLoggingConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5901,6 +8188,31 @@ catch (ApiException<UpdatePlaybackRestrictionPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePlaybackRestrictionPolicyAsResult(
+    new UpdatePlaybackRestrictionPolicyOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePlaybackRestrictionPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5919,6 +8231,8 @@ catch (ApiException<UpdatePlaybackRestrictionPolicyError> ex)
 **OnSuccess**: <code>[UpdatePlaybackRestrictionPolicyResponse](src/AmazonInteractiveVideoService/Models/UpdatePlaybackRestrictionPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdatePlaybackRestrictionPolicyError](src/AmazonInteractiveVideoService/Errors/UpdatePlaybackRestrictionPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePlaybackRestrictionPolicyResponse, UpdatePlaybackRestrictionPolicyError&gt;&gt; UpdatePlaybackRestrictionPolicyAsResult(UpdatePlaybackRestrictionPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5967,6 +8281,30 @@ catch (ApiException<UpdateRoomError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRoomAsResult(new UpdateRoomOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRoomResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetIvschatValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type IvschatValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5985,6 +8323,8 @@ catch (ApiException<UpdateRoomError> ex)
 **OnSuccess**: <code>[UpdateRoomResponse](src/AmazonInteractiveVideoService/Models/UpdateRoomResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateRoomError](src/AmazonInteractiveVideoService/Errors/UpdateRoomError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRoomResponse, UpdateRoomError&gt;&gt; UpdateRoomAsResult(UpdateRoomOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6033,6 +8373,30 @@ catch (ApiException<UpdateStageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateStageAsResult(new UpdateStageOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateStageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6051,6 +8415,8 @@ catch (ApiException<UpdateStageError> ex)
 **OnSuccess**: <code>[UpdateStageResponse](src/AmazonInteractiveVideoService/Models/UpdateStageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateStageError](src/AmazonInteractiveVideoService/Errors/UpdateStageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateStageResponse, UpdateStageError&gt;&gt; UpdateStageAsResult(UpdateStageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6103,6 +8469,30 @@ catch (ApiException<PutMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Putmetadata.PutMetadataAsResult(new PutMetadataOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6121,6 +8511,8 @@ catch (ApiException<PutMetadataError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[PutMetadataError](src/AmazonInteractiveVideoService/Errors/PutMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, PutMetadataError&gt;&gt; PutMetadataAsResult(PutMetadataOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6174,6 +8566,31 @@ catch (ApiException<StartViewerSessionRevocationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Startviewersessionrevocation.StartViewerSessionRevocationAsResult(
+    new StartViewerSessionRevocationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6192,6 +8609,8 @@ catch (ApiException<StartViewerSessionRevocationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StartViewerSessionRevocationError](src/AmazonInteractiveVideoService/Errors/StartViewerSessionRevocationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartViewerSessionRevocationError&gt;&gt; StartViewerSessionRevocationAsResult(StartViewerSessionRevocationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6244,6 +8663,30 @@ catch (ApiException<StopStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Stopstream.StopStreamAsResult(new StopStreamOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6262,6 +8705,8 @@ catch (ApiException<StopStreamError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[StopStreamError](src/AmazonInteractiveVideoService/Errors/StopStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopStreamError&gt;&gt; StopStreamAsResult(StopStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6317,6 +8762,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6335,6 +8807,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonInteractiveVideoService/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonInteractiveVideoService/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6383,6 +8857,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6401,6 +8899,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonInteractiveVideoService/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6453,6 +8953,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6471,6 +8999,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonInteractiveVideoService/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6523,6 +9053,30 @@ catch (ApiException<UpdateChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Updatechannel.UpdateChannelAsResult(new UpdateChannelOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateChannelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6541,6 +9095,8 @@ catch (ApiException<UpdateChannelError> ex)
 **OnSuccess**: <code>[UpdateChannelResponse](src/AmazonInteractiveVideoService/Models/UpdateChannelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonInteractiveVideoService/Core/Exceptions/ApiException.cs)&lt;[UpdateChannelError](src/AmazonInteractiveVideoService/Errors/UpdateChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateChannelResponse, UpdateChannelError&gt;&gt; UpdateChannelAsResult(UpdateChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

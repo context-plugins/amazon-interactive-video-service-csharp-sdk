@@ -52,4 +52,30 @@ public sealed class Batchgetstreamkey
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Batch Get Stream Key
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetStreamKeyResponse"/> of <see cref="BatchGetStreamKeyError"/> instance.</returns>
+    /// <remarks>
+    /// Performs GetStreamKey on multiple ARNs simultaneously.
+    /// </remarks>
+    public Task<ApiResult<BatchGetStreamKeyResponse, BatchGetStreamKeyError>> BatchGetStreamKeyAsResult(BatchGetStreamKeyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/BatchGetStreamKey"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetStreamKeyResponse>(),
+            BatchGetStreamKeyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

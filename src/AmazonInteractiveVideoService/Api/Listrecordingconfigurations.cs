@@ -52,4 +52,30 @@ public sealed class Listrecordingconfigurations
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Recording Configurations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRecordingConfigurationsResponse"/> of <see cref="ListRecordingConfigurationsError"/> instance.</returns>
+    /// <remarks>
+    /// Gets summary information about all recording configurations in your account, in the Amazon Web Services region where the API request is processed.
+    /// </remarks>
+    public Task<ApiResult<ListRecordingConfigurationsResponse, ListRecordingConfigurationsError>> ListRecordingConfigurationsAsResult(ListRecordingConfigurationsOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/ListRecordingConfigurations"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListRecordingConfigurationsResponse>(),
+            ListRecordingConfigurationsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

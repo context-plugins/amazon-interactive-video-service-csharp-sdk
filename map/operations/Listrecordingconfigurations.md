@@ -11,6 +11,7 @@ Accessor: `client.Listrecordingconfigurations` · Source: `src/AmazonInteractive
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListRecordingConfigurations(ListRecordingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListRecordingConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListRecordingConfigurationsResponse, ListRecordingConfigurationsError>> ListRecordingConfigurationsAsResult(ListRecordingConfigurationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRecordingConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -52,4 +52,30 @@ public sealed class Batchstartviewersessionrevocation
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Batch Start Viewer Session Revocation
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchStartViewerSessionRevocationResponse"/> of <see cref="BatchStartViewerSessionRevocationApiError"/> instance.</returns>
+    /// <remarks>
+    /// Performs StartViewerSessionRevocation on multiple channel ARN and viewer ID pairs simultaneously.
+    /// </remarks>
+    public Task<ApiResult<BatchStartViewerSessionRevocationResponse, BatchStartViewerSessionRevocationApiError>> BatchStartViewerSessionRevocationAsResult(BatchStartViewerSessionRevocationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/BatchStartViewerSessionRevocation"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchStartViewerSessionRevocationResponse>(),
+            BatchStartViewerSessionRevocationApiError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

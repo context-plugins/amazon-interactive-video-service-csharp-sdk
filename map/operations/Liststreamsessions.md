@@ -11,6 +11,7 @@ Accessor: `client.Liststreamsessions` · Source: `src/AmazonInteractiveVideoServ
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListStreamSessions(ListStreamSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListStreamSessionsResponse`
+- **Result**: `Task<ApiResult<ListStreamSessionsResponse, ListStreamSessionsError>> ListStreamSessionsAsResult(ListStreamSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListStreamSessionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

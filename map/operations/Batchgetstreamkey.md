@@ -11,6 +11,7 @@ Accessor: `client.Batchgetstreamkey` · Source: `src/AmazonInteractiveVideoServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetStreamKey(BatchGetStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetStreamKeyResponse`
+- **Result**: `Task<ApiResult<BatchGetStreamKeyResponse, BatchGetStreamKeyError>> BatchGetStreamKeyAsResult(BatchGetStreamKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetStreamKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetServiceUnavailable([NotNullWhen(true)] out ServiceUnavailable? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

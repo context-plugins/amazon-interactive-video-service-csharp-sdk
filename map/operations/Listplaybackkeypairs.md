@@ -11,6 +11,7 @@ Accessor: `client.Listplaybackkeypairs` · Source: `src/AmazonInteractiveVideoSe
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPlaybackKeyPairs(ListPlaybackKeyPairsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPlaybackKeyPairsResponse`
+- **Result**: `Task<ApiResult<ListPlaybackKeyPairsResponse, ListPlaybackKeyPairsError>> ListPlaybackKeyPairsAsResult(ListPlaybackKeyPairsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPlaybackKeyPairsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

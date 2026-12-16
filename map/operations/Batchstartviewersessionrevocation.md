@@ -11,6 +11,7 @@ Accessor: `client.Batchstartviewersessionrevocation` · Source: `src/AmazonInter
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchStartViewerSessionRevocation(BatchStartViewerSessionRevocationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchStartViewerSessionRevocationResponse`
+- **Result**: `Task<ApiResult<BatchStartViewerSessionRevocationResponse, BatchStartViewerSessionRevocationApiError>> BatchStartViewerSessionRevocationAsResult(BatchStartViewerSessionRevocationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchStartViewerSessionRevocationApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

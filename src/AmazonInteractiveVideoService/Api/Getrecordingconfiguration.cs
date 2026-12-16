@@ -52,4 +52,30 @@ public sealed class Getrecordingconfiguration
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get Recording Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetRecordingConfigurationResponse"/> of <see cref="GetRecordingConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Gets the recording configuration for the specified ARN.
+    /// </remarks>
+    public Task<ApiResult<GetRecordingConfigurationResponse, GetRecordingConfigurationError>> GetRecordingConfigurationAsResult(GetRecordingConfigurationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/GetRecordingConfiguration"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GetRecordingConfigurationResponse>(),
+            GetRecordingConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }
